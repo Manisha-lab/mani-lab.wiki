@@ -10,16 +10,16 @@ The script action contains a script which needs to trigger a schedule script exe
 When the scheduled event runs, I am not able to see the script action 'script' not getting executed. Below is the script within the script action. The script action is created on the scoped app.
 
 // here parm2 is coming from the event
-try {
-    gs.info('Trigger next schedule job starting <--');
-    var schedGr = new GlideRecord("sysauto_script");
-    if (schedGr.get(event.parm2)) {
-        gs.executeNow(schedGr);
-        gs.info("Triggered for sysauto_script");
-    }
-} 
-catch (ex) {
+`try {`
+    `gs.info('Trigger next schedule job starting <--');`
+    `var schedGr = new GlideRecord("sysauto_script");`
+    `if (schedGr.get(event.parm2)) {`
+        `gs.executeNow(schedGr);`
+        `gs.info("Triggered for sysauto_script");`
+    `}`
+`} `
+`catch (ex) {`
 
-  throw new Error('Unable to find sysauto_script with sys_id  passed from event '+ex.message);
+  `throw new Error('Unable to find sysauto_script with sys_id  passed from event '+ex.message);`
 
-}
+`}`
